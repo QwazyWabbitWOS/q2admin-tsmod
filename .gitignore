@@ -4,6 +4,7 @@ x64/
 vcpkg_installed/
 build/
 ipch/
+*.d
 *.o
 *.opensdf
 *.sdf
@@ -11,4 +12,3 @@ ipch/
 *.suo
 *.vcxproj.user
 .vs/
-.depends
