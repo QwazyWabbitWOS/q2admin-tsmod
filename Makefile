@@ -22,7 +22,7 @@ ARCH := $(shell uname -m | sed -e s/i.86/i386/ -e s/sun4u/sparc64/ -e s/arm.*/ar
 
 CC = gcc -std=c11 -Wall
 
-CFLAGS =-O2 -fPIC -DARCH="$(ARCH)" -DSTDC_HEADERS
+CFLAGS =-O2 -DARCH="$(ARCH)" -DSTDC_HEADERS
 LDFLAGS = -ldl -lm -shared
 
 ifeq ($(ARCH),i386)
