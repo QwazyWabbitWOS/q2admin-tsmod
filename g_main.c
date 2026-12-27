@@ -63,10 +63,10 @@ DLLNAMEMODDIR is the name of the game dll that q2admin will load.
 
 */
 
-#ifdef __GNUC__ //QW For GNUC or clang.
+#ifdef __GNUC__ //QW Defined in GNUC and clang.
 void* hdll = NULL;
 
-//QW These first three are obsolete.
+//QW These first three are deprecated.
 #ifdef LINUXAXP
 #define DLLNAME   "gameaxp.so"
 #define DLLNAMEMODDIR   "gameaxp.real.so"
@@ -84,11 +84,12 @@ void* hdll = NULL;
 #define DLLNAME   "gamex86_64.so"
 #define DLLNAMEMODDIR "gamex86_64.real.so"
 #elif defined __arm__ 
+//QW gamearm.so is expected by q2proded on armv7l and gamearm64.so is expected by q2proded on aarch64.
 #define DLLNAME   "gamearm.so"
 #define DLLNAMEMODDIR "gamearm.real.so"
 #elif defined __aarch64__
-#define DLLNAME   "gamearch64.so"
-#define DLLNAMEMODDIR "gameaarch64.real.so"
+#define DLLNAME   "gamearm64.so"
+#define DLLNAMEMODDIR "gamearm64.real.so"
 #else
 #error Unknown architecture
 #endif

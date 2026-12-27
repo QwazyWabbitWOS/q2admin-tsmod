@@ -14,7 +14,8 @@
 .DEFAULT_GOAL := game
 
 #this nice line comes from the linux kernel makefile
-ARCH := $(shell uname -m | sed -e s/i.86/i386/ -e s/sun4u/sparc64/ -e s/arm.*/arm/ -e s/sa110/arm/ -e s/alpha/axp/)
+#QW: added aarch64 and arm64 for Raspberry Pi 3 and 4, q2pro expects dll named gamearm64.so on aarch64 and gamearm.so on armv7l
+ARCH := $(shell uname -m | sed -e s/i.86/i386/ -e s/sun4u/sparc64/ -e s/arm.*/arm/ -e s/aarch64/arm64/ -e s/sa110/arm/ -e s/alpha/axp/)
 
 # On 64-bit OS use the command: setarch i386 make all
 # to obtain the 32-bit binary DLL on 64-bit Linux.
